@@ -51,7 +51,8 @@ final class AppServices {
         self.container = container
         self.profile = profile ?? Profile()
         self.sync = SyncService(context: container.mainContext)
-        self.store = Store()
+        // 演示模式只有在指定了测试小票图片时才联网（走真实识别流程）
+        self.store = Store(syncsWithServer: !DebugOptions.demo || DebugOptions.scanImagePath != nil)
     }
 }
 

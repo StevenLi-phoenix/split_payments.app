@@ -68,6 +68,7 @@ struct LedgerDetailView: View {
                 BalanceStrip(summary: summary)
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
                 if let error = app.sync.errors[ledgerID] {
                     Label("同步失败：\(error)", systemImage: "exclamationmark.icloud")
                         .font(.footnote).foregroundStyle(Theme.negative).cardRow()
@@ -84,6 +85,7 @@ struct LedgerDetailView: View {
                 .pickerStyle(.segmented)
                 .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
                 .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
             }
             switch tab {
             case .entries: entries(summary)
@@ -278,7 +280,7 @@ struct LedgerDetailView: View {
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 8)
-        .background(.bar)
+        .background(LinearGradient(colors: [Theme.paper.opacity(0), Theme.paper], startPoint: .top, endPoint: .center).ignoresSafeArea(edges: .bottom))
     }
 
     @ViewBuilder

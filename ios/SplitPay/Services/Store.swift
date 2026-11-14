@@ -21,6 +21,12 @@ final class Store {
     var quota: Quota?
     private(set) var purchasing: String?
     private var updates: Task<Void, Never>?
+    /// 单元测试和演示模式下不连后端
+    private let syncsWithServer: Bool
+
+    init(syncsWithServer: Bool = true) {
+        self.syncsWithServer = syncsWithServer
+    }
 
     var isPro: Bool { quota?.isPro ?? hasLocalEntitlement }
 
@@ -95,6 +101,7 @@ final class Store {
             proofs.append(result.jwsRepresentation)
         }
         hasLocalEntitlement = !proofs.isEmpty
+        guard syncsWithServer else { return }
         struct Response: Decodable { var quota: Quota }
         do {
             let response = try await API.shared.decode(Response.self, "POST", "v1/entitlement", json: ["transactions": proofs])
@@ -106,6 +113,7 @@ final class Store {
     }
 
     func refreshQuota() async {
+        guard syncsWithServer else { return }
         struct Response: Decodable { var quota: Quota }
         if let response = try? await API.shared.decode(Response.self, "GET", "v1/me") { quota = response.quota }
     }

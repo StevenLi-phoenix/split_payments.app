@@ -1,4 +1,5 @@
 import Observation
+import SwiftData
 import SwiftUI
 
 /// 记账表单的状态和分摊计算（界面只管展示）。
@@ -248,8 +249,13 @@ struct ExpenseEditorView: View {
             }
             .pickerStyle(.segmented)
             .listRowBackground(Color.clear)
-            .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0))
+            .listRowInsets(EdgeInsets())
+        } header: {
+            Text("怎么分")
+        }
+        .listSectionSpacing(8)
 
+        Section {
             if form.splitMode == .exact {
                 ForEach(members) { member in
                     HStack(spacing: 10) {
@@ -269,8 +275,6 @@ struct ExpenseEditorView: View {
                 }
                 .padding(.vertical, 4)
             }
-        } header: {
-            Text("怎么分")
         } footer: {
             if let problem {
                 Text(problem).foregroundStyle(Theme.negative)

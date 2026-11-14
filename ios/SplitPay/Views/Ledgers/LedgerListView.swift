@@ -132,7 +132,7 @@ struct LedgerListView: View {
         .padding(.horizontal, 20)
         .padding(.top, 8)
         .padding(.bottom, 8)
-        .background(.bar)
+        .background(LinearGradient(colors: [Theme.paper.opacity(0), Theme.paper], startPoint: .top, endPoint: .center).ignoresSafeArea(edges: .bottom))
     }
 
     private func startScan(in ledgerID: String) {
