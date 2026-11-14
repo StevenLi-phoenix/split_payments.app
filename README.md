@@ -50,6 +50,11 @@ App 连接的后端地址在 `ios/project.yml` 的 `SplitPayAPIBaseURL`。
 
 用的是 Xcode 里登录的 Apple 账号。第一次上传前，App Store Connect 里要有 bundle ID 为 `app.lishuyu.splitpay` 的 App 记录。
 
+App Store Connect 里有两个测试组：
+
+- **内部测试**：新构建自动分发，不用审核。
+- **朋友**（外部）：公开链接 <https://testflight.apple.com/join/mrFUQyX1>，上限 50 人。新构建上传后要在这个组的 Builds 里手动添加；每个版本号的第一个构建要过 Beta 审核，通过后链接才能安装。
+
 ## 以后开启订阅
 
 1. 在 App Store Connect 签好付费应用协议，建一个订阅组，添加两个自动续期订阅：`app.lishuyu.splitpay.pro.monthly` 和 `app.lishuyu.splitpay.pro.yearly`。
