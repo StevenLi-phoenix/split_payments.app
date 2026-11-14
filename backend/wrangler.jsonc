@@ -1,0 +1,23 @@
+{
+  "name": "splitpay-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  "routes": [{ "pattern": "split.lishuyu.app", "custom_domain": true }],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "splitpay", "database_id": "a3e4ef5f-8052-4c4e-b955-3bb98889b13d", "migrations_dir": "migrations" }
+  ],
+  "vars": {
+    // Worker 调同 zone 的 api.lishuyu.app 会绕过路由，所以走网关的 workers.dev 地址
+    "LLM_BASE_URL": "https://api-cf-llmgateway.lishuyustevenli.workers.dev/llm/v1",
+    "LLM_MODELS": "opencode-go/claude-haiku-5-5,opencode-go/gpt-6-luna,opencode-go/kimi-k3",
+    "FREE_SCANS_PER_MONTH": "10",
+    "PRO_SCANS_PER_MONTH": "500",
+    "BUNDLE_ID": "app.lishuyu.splitpay",
+    "PRO_PRODUCT_IDS": "app.lishuyu.splitpay.pro.monthly,app.lishuyu.splitpay.pro.yearly",
+    "PUBLIC_BASE_URL": "https://split.lishuyu.app",
+    "APP_SCHEME": "splitpay"
+  }
+  // secret: LLM_API_KEY（网关 key，wrangler secret put，不进仓库）
+}

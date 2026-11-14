@@ -1,0 +1,17 @@
+# secrets
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+# node / wrangler
+node_modules/
+.wrangler/
+# xcode
+ios/*.xcodeproj/
+ios/build/
+ios/DerivedData/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+*.bak.*
