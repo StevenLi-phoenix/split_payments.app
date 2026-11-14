@@ -38,6 +38,7 @@ h2{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.08em;margin
 .empty{padding:22px 16px;color:var(--muted);text-align:center}
 .cta{display:block;margin:28px 0 0;padding:14px;border-radius:14px;background:var(--accent);color:var(--bg);text-align:center;font-weight:600;text-decoration:none}
 .foot{margin-top:14px;color:var(--muted);font-size:12px;text-align:center}
+.card p{margin:0 0 10px;font-size:15px}
 .zelle{display:inline-block;margin-top:2px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--muted);user-select:all;-webkit-user-select:all}
 `;
 
@@ -61,6 +62,27 @@ export function notFoundPage(): Response {
 
 export function landingPage(): Response {
   return page('拍账', `<h1>拍账</h1><p class="sub">拍小票记账，和同学 AA，最后用 Zelle 一次结清。</p>`);
+}
+
+export function privacyPage(): Response {
+  const body = `
+<h1>隐私政策</h1>
+<p class="sub">拍账（PaiZhang）· 生效日期 2026-11-13</p>
+<div class="card"><div class="row"><div class="grow">
+<p><b>我们收集什么</b></p>
+<p>· <b>小票照片</b>：你拍照或选图识别时，照片会上传到我们的服务器，交给 AI 模型读出商家、明细和金额，识别完成后不保存照片；识别出的文字结果会保留，用于排查识别错误。照片本身只保存在你的手机上。</p>
+<p>· <b>共享账本的内容</b>：只有当你主动开启“邀请同学”后，这个账本里的成员名字、账目、金额和成员填写的 Zelle 账号才会上传并同步给拿到邀请码的人。没有共享的账本只存在你的手机上。</p>
+<p>· <b>匿名设备标识</b>：App 第一次联网时会生成一个随机的设备编号，用来计算识别次数和同步账本。我们不要求注册账号，也不收集姓名、邮箱、手机号、位置或通讯录。</p>
+<p><b>我们不做什么</b></p>
+<p>不投放广告，不做跨 App 跟踪，不出售你的数据。小票识别由第三方 AI 模型服务处理，仅用于完成识别；这些服务可能按各自的政策短期保留请求内容（最长 30 天）用于防滥用，不用于训练模型。</p>
+<p><b>谁能看到共享账本</b></p>
+<p>拿到邀请码或邀请链接的人都能看到该账本的内容（包括网页版账单）。请只把邀请码发给账本里的人。</p>
+<p><b>删除数据</b></p>
+<p>在 App 里删除账本或账目即可从你的手机删除；退出共享账本后本设备不再同步。需要从服务器彻底删除某个共享账本，请通过 TestFlight 或 App Store 页面上的反馈渠道联系我们。</p>
+<p><b>English summary</b></p>
+<p>Receipt photos you scan are sent to our server and processed by an AI model to extract line items; photos are not stored on our server, and the AI provider may retain requests for up to 30 days for abuse monitoring without using them for training. Ledgers are stored on your device and are only uploaded when you choose to share one via an invite code. We use an anonymous random device identifier, require no account, show no ads, do no tracking and do not sell data.</p>
+</div></div></div>`;
+  return page('隐私政策 · 拍账', body);
 }
 
 export function ledgerPage(code: string, records: SyncRecord[], scheme: string): Response {

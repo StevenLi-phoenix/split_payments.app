@@ -3,7 +3,7 @@ import { parseReceipt, quotaFor } from './receipts.ts';
 import type { DeviceRow } from './receipts.ts';
 import { createLedger, joinLedger, leaveLedger, loadLedgerByCode, syncLedger } from './sync.ts';
 import { HttpError, json, log, randomToken, safeEqual, sha256Hex } from './util.ts';
-import { landingPage, ledgerPage, notFoundPage } from './web.ts';
+import { landingPage, ledgerPage, notFoundPage, privacyPage } from './web.ts';
 
 const MAX_BODY_BYTES = 12_000_000;
 const MAX_DEVICES_PER_IP_PER_DAY = 20;
@@ -106,6 +106,7 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
 
   if (method === 'GET') {
     if (path === '/') return { response: landingPage() };
+    if (path === '/privacy') return { response: privacyPage() };
     if (path === '/health') return { response: json({ ok: true, llm: Boolean(env.LLM_API_KEY) }) };
     const web = /^\/j\/([A-Za-z0-9-]{4,16})$/.exec(path);
     if (web) {
