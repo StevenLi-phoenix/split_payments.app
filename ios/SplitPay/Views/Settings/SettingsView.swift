@@ -32,12 +32,16 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    Button { showPaywall = true } label: { PlanRow(isPro: app.store.isPro, quota: app.store.quota) }
-                        .buttonStyle(.plain)
+                    if app.store.billingEnabled {
+                        Button { showPaywall = true } label: { PlanRow(isPro: app.store.isPro, quota: app.store.quota, billingEnabled: true) }
+                            .buttonStyle(.plain)
+                    } else {
+                        PlanRow(isPro: false, quota: app.store.quota, billingEnabled: false)
+                    }
                 } header: {
                     Text("小票识别")
                 } footer: {
-                    Text("拍的小票会上传到服务器，由 AI 模型读出金额和明细；照片只保存在你的手机上。手动记账、多人同步、结算永远免费。")
+                    Text("拍的小票会上传到服务器，由 AI 模型读出金额和明细；照片只保存在你的手机上。")
                 }
 
                 Section("关于") {
@@ -57,14 +61,17 @@ struct SettingsView: View {
 private struct PlanRow: View {
     let isPro: Bool
     let quota: Quota?
+    let billingEnabled: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text(isPro ? "拍账 Pro" : "免费版").font(.body.weight(.semibold))
+                Text(billingEnabled ? (isPro ? "拍账 Pro" : "免费版") : "测试期间全部免费").font(.body.weight(.semibold))
                 Spacer()
-                Text(isPro ? "管理" : "升级 Pro").font(.subheadline.weight(.medium)).foregroundStyle(Color.accentColor)
-                Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+                if billingEnabled {
+                    Text(isPro ? "管理" : "升级 Pro").font(.subheadline.weight(.medium)).foregroundStyle(Color.accentColor)
+                    Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+                }
             }
             if let quota, quota.plan != "owner" {
                 ProgressView(value: Double(min(quota.used, quota.limit)), total: Double(max(quota.limit, 1)))

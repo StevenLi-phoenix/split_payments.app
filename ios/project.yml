@@ -10,8 +10,8 @@ settings:
     SWIFT_VERSION: "5.0"
     DEVELOPMENT_TEAM: 88U7V98QAC
     CODE_SIGN_STYLE: Automatic
-    MARKETING_VERSION: 0.1.0
-    CURRENT_PROJECT_VERSION: 1
+    MARKETING_VERSION: 0.2.0
+    CURRENT_PROJECT_VERSION: 2
     ENABLE_USER_SCRIPT_SANDBOXING: true
 targets:
   SplitPay:
@@ -19,7 +19,8 @@ targets:
     platform: iOS
     sources:
       - path: SplitPay
-        excludes: ["Resources/Info.plist"]
+        # Products.storekit 只给本地测试用，不打进 App 包（见 SplitPayTests）
+        excludes: ["Resources/Info.plist", "Resources/Products.storekit"]
     info:
       path: SplitPay/Resources/Info.plist
       properties:
@@ -46,7 +47,9 @@ targets:
   SplitPayTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [SplitPayTests]
+    sources:
+      - path: SplitPayTests
+      - path: SplitPay/Resources/Products.storekit
     dependencies:
       - target: SplitPay
       - sdk: StoreKitTest.framework

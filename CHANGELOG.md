@@ -2,6 +2,21 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/)。
 
+## [0.2.0] - 2026-11-13
+
+### Added
+
+- 服务端计费开关 `BILLING_ENABLED`：关闭时 App 不展示订阅入口，所有设备按 `FREE_SCANS_PER_MONTH` 计额度。
+- `scripts/testflight.sh`：跑测试、打包、签名并上传 App Store Connect。
+- 隐私清单 `PrivacyInfo.xcprivacy`（UserDefaults 的使用原因、上传的数据类型）。
+- 两台设备对真实后端的同步集成测试（`SyncLiveTests`，默认跳过）。
+
+### Changed
+
+- 测试期全免费：计费开关关闭，每台设备每月可识别 300 张小票。
+- 调试启动参数（`-uiDemo` 等）只在 Debug 构建里生效。
+- `Products.storekit` 只打进测试包，不再进入 App 包。
+
 ## [0.1.0] - 2026-11-13
 
 ### Added

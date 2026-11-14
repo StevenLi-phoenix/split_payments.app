@@ -34,6 +34,7 @@ B=$(jq -r .token "$TMP/body")
 check "GET /v1/me" 200 "$(req GET /v1/me "$A")"
 check "plan is free" free "$(jq -r .quota.plan "$TMP/body")"
 check "nothing used yet" 0 "$(jq -r .quota.used "$TMP/body")"
+check "quota reports the billing switch" boolean "$(jq -r '.quota.billing_enabled|type' "$TMP/body")"
 
 echo "== ledger create + push"
 L=$(uuid); M1=$(uuid); M2=$(uuid); E1=$(uuid)

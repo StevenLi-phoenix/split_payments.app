@@ -6,7 +6,11 @@ import SwiftData
 ///   -uiRoute <name>      启动后直接打开某个界面（ledger / personal / editor / invite / settle / settleTab / settings / paywall / zelle / scan）
 ///   -debugScanImage <p>  扫描流程直接用这张图片（模拟器没有相机）
 enum DebugOptions {
+    #if DEBUG
     private static let arguments = ProcessInfo.processInfo.arguments
+    #else
+    private static let arguments: [String] = [] // 发布版忽略所有调试参数
+    #endif
 
     private static func value(_ flag: String) -> String? {
         guard let index = arguments.firstIndex(of: flag), index + 1 < arguments.count else { return nil }

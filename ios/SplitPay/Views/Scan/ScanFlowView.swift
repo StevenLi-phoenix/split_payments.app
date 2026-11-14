@@ -137,12 +137,13 @@ struct ScanFlowView: View {
                 .foregroundStyle(quotaExceeded ? Color.accentColor : Theme.negative)
             Text(message).font(.title3.weight(.semibold)).multilineTextAlignment(.center)
             if quotaExceeded {
-                Text("升级 Pro 每月可以识别 500 张；手动记账永远免费。").font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                Text(app.store.billingEnabled ? "升级 Pro 每月可以识别 500 张；手动记账永远免费。" : "下个月 1 号自动恢复；这期间可以手动记账。")
+                    .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
             }
             Spacer()
-            if quotaExceeded {
+            if quotaExceeded, app.store.billingEnabled {
                 Button("了解 Pro") { showPaywall = true }.buttonStyle(PrimaryButtonStyle())
-            } else if !images.isEmpty {
+            } else if !quotaExceeded, !images.isEmpty {
                 Button("再试一次") { analyze(images) }.buttonStyle(PrimaryButtonStyle())
             }
             Button("重新拍") { phase = .choose }.buttonStyle(SecondaryButtonStyle())

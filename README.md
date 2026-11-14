@@ -11,7 +11,7 @@
 - **个人往来**：只和某一个人的借钱、还钱、垫付，随时看到谁欠谁多少。
 - **一起记**：生成邀请码，装了 App 的同学加入后实时同步；没装的同学打开链接，在网页上看账单。
 - **结清**：给出最少转账笔数的方案；同一个人在多个账本里的往来合并成一个数。付款时一键复制对方的 Zelle 账号和金额，收款时展示自己的 Zelle 收款码或发催款消息。
-- **Pro 订阅**：免费每月识别 10 张小票，Pro 每月 500 张。手动记账、同步、结算全部免费。
+- **目前全部免费**：每台设备每月可以识别 300 张小票。订阅（StoreKit 2）已经接好，由服务端开关控制，现在是关闭的。
 
 ## 仓库结构
 
@@ -42,11 +42,17 @@ npx wrangler dev
 
 App 连接的后端地址在 `ios/project.yml` 的 `SplitPayAPIBaseURL`。
 
-## 上架订阅前要做的事
+## 发 TestFlight
 
-订阅商品要先在 App Store Connect 里创建，App 里才买得到：
+```bash
+./scripts/testflight.sh        # 跑测试 → archive → 签名 → 上传
+```
 
-1. 用 bundle ID `app.lishuyu.splitpay` 新建 App，签好付费应用协议。
-2. 建一个订阅组，添加两个自动续期订阅：`app.lishuyu.splitpay.pro.monthly` 和 `app.lishuyu.splitpay.pro.yearly`。
+用的是 Xcode 里登录的 Apple 账号。第一次上传前，App Store Connect 里要有 bundle ID 为 `app.lishuyu.splitpay` 的 App 记录。
 
-在此之前，订阅页会显示“商品还没有上架”；用 Xcode 运行时可以通过 `Products.storekit` 在本地测试购买。
+## 以后开启订阅
+
+1. 在 App Store Connect 签好付费应用协议，建一个订阅组，添加两个自动续期订阅：`app.lishuyu.splitpay.pro.monthly` 和 `app.lishuyu.splitpay.pro.yearly`。
+2. 把 `backend/wrangler.jsonc` 里的 `BILLING_ENABLED` 改成 `"true"`、`FREE_SCANS_PER_MONTH` 调回免费档的数字，重新部署。App 会在下次联网后显示订阅入口，不用发新版。
+
+用 Xcode 运行时可以通过 `Products.storekit` 在本地测试购买。

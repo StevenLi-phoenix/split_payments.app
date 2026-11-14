@@ -36,7 +36,7 @@ iPhone App ──HTTPS──▶ Worker splitpay-api ──▶ D1 数据库 split
 
 App 把照片缩到长边 1800px、压成 JPEG 后发给 `POST /v1/receipts/parse`。Worker 依次尝试 `LLM_MODELS` 里的模型（Claude Haiku 5.5 → GPT-6 Luna → Kimi K3），原始输出先写进 `scans.raw` 再解析，然后清洗成固定形状（金额转整数分、限制条数和长度、校验日期和币种）。读不出小票返回 422，不占额度。
 
-额度按设备、按自然月（UTC）计：免费 10 张，Pro 500 张。
+额度按设备、按自然月（UTC）计。计费开关 `BILLING_ENABLED` 关闭时（当前状态），所有设备都是 `FREE_SCANS_PER_MONTH`（300 张），App 不展示订阅入口；打开后免费档用 `FREE_SCANS_PER_MONTH`、Pro 用 `PRO_SCANS_PER_MONTH`（500 张）。开关的值随 `quota.billing_enabled` 下发给 App。
 
 ## 订阅
 

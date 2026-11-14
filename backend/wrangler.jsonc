@@ -12,7 +12,9 @@
     // Worker 调同 zone 的 api.lishuyu.app 会绕过路由，所以走网关的 workers.dev 地址
     "LLM_BASE_URL": "https://api-cf-llmgateway.lishuyustevenli.workers.dev/llm/v1",
     "LLM_MODELS": "opencode-go/claude-haiku-5-5,opencode-go/gpt-6-luna,opencode-go/kimi-k3",
-    "FREE_SCANS_PER_MONTH": "10",
+    // 计费开关：false = 测试期全免费（App 隐藏订阅入口，所有设备用 FREE_SCANS_PER_MONTH）
+    "BILLING_ENABLED": "false",
+    "FREE_SCANS_PER_MONTH": "300",
     "PRO_SCANS_PER_MONTH": "500",
     "BUNDLE_ID": "app.lishuyu.splitpay",
     "PRO_PRODUCT_IDS": "app.lishuyu.splitpay.pro.monthly,app.lishuyu.splitpay.pro.yearly",

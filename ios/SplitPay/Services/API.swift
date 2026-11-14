@@ -9,6 +9,8 @@ struct Quota: Codable, Equatable {
     var limit: Int
     var resetsAt: Int
     var proExpiresAt: Int?
+    /// 服务端的计费开关；false = 测试期全免费，不展示订阅入口
+    var billingEnabled: Bool?
 
     var remaining: Int { max(0, limit - used) }
     var isPro: Bool { plan == "pro" || plan == "owner" }

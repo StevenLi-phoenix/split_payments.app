@@ -25,6 +25,8 @@ export interface Quota {
   limit: number;
   resets_at: number;
   pro_expires_at: number | null;
+  /** false = 测试期全免费，客户端不展示订阅入口 */
+  billing_enabled: boolean;
 }
 
 export interface DeviceRow {
@@ -58,6 +60,7 @@ export async function quotaFor(env: Env, device: DeviceRow, now = Date.now()): P
     limit,
     resets_at: nextMonthStart(now),
     pro_expires_at: plan === 'pro' ? device.pro_expires_at : null,
+    billing_enabled: env.BILLING_ENABLED === 'true',
   };
 }
 

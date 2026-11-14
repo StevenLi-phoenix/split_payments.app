@@ -23,6 +23,7 @@ interface Env {
   LLM_API_KEY?: string;
   LLM_BASE_URL: string;
   LLM_MODELS: string;
+  BILLING_ENABLED: string;
   FREE_SCANS_PER_MONTH: string;
   PRO_SCANS_PER_MONTH: string;
   BUNDLE_ID: string;

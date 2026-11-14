@@ -29,6 +29,8 @@ final class Store {
     }
 
     var isPro: Bool { quota?.isPro ?? hasLocalEntitlement }
+    /// 是否展示订阅入口。由服务端决定；还没连上服务端时不展示，免得闪一下付费页。
+    var billingEnabled: Bool { quota?.billingEnabled ?? false }
 
     func start() {
         guard updates == nil else { return }
@@ -39,8 +41,8 @@ final class Store {
             }
         }
         Task {
-            await loadProducts()
             await refreshEntitlement()
+            if billingEnabled { await loadProducts() }
         }
     }
 
