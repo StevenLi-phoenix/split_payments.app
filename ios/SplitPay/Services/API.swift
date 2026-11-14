@@ -93,11 +93,14 @@ actor API {
     private var registering: Task<String, Error>?
     private let session: URLSession
     private let tokenAccount: String
+    private let deviceName: String
 
-    init() {
+    /// account / deviceName 只有集成测试会改：用来在同一台机器上模拟多台设备。
+    init(account: String = "device-token", deviceName: String = "ios") {
+        self.deviceName = deviceName
         let configured = Bundle.main.object(forInfoDictionaryKey: "SplitPayAPIBaseURL") as? String
         baseURL = URL(string: configured ?? "https://split.lishuyu.app")!
-        tokenAccount = "device-token@" + (baseURL.host ?? "default")
+        tokenAccount = account + "@" + (baseURL.host ?? "default")
         let config = URLSessionConfiguration.default
         config.waitsForConnectivity = false
         config.timeoutIntervalForRequest = 90
@@ -107,6 +110,12 @@ actor API {
 
     var deviceID: String? { token?.split(separator: ".").first.map(String.init) }
 
+    /// 忘掉本机的设备凭据（测试收尾用）。
+    func forgetDevice() {
+        token = nil
+        Keychain.set(nil, for: tokenAccount)
+    }
+
     private func ensureToken() async throws -> String {
         if let token { return token }
         if let registering { return try await registering.value }
@@ -114,7 +123,7 @@ actor API {
             var request = URLRequest(url: baseURL.appendingPathComponent("v1/devices"))
             request.httpMethod = "POST"
             request.setValue("application/json", forHTTPHeaderField: "content-type")
-            request.httpBody = try JSONSerialization.data(withJSONObject: ["name": "ios"])
+            request.httpBody = try JSONSerialization.data(withJSONObject: ["name": deviceName])
             let (data, response) = try await perform(request)
             guard response.statusCode == 201,
                   let object = try JSONSerialization.jsonObject(with: data) as? [String: Any],
