@@ -1,0 +1,70 @@
+name: SplitPay
+options:
+  bundleIdPrefix: app.lishuyu
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: 88U7V98QAC
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: 0.1.0
+    CURRENT_PROJECT_VERSION: 1
+    ENABLE_USER_SCRIPT_SANDBOXING: true
+targets:
+  SplitPay:
+    type: application
+    platform: iOS
+    sources:
+      - path: SplitPay
+        excludes: ["Resources/Info.plist"]
+    info:
+      path: SplitPay/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: 拍账
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.finance
+        NSCameraUsageDescription: "拍账用相机拍摄小票，识别出金额和明细后帮你记账。"
+        NSPhotoLibraryUsageDescription: "从相册选择小票照片或你的 Zelle 收款码。"
+        SplitPayAPIBaseURL: https://split.lishuyu.app
+        CFBundleURLTypes:
+          - CFBundleURLName: app.lishuyu.splitpay
+            CFBundleURLSchemes: [splitpay]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.lishuyu.splitpay
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SUPPORTS_MACCATALYST: false
+  SplitPayTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [SplitPayTests]
+    dependencies:
+      - target: SplitPay
+      - sdk: StoreKitTest.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.lishuyu.splitpay.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  SplitPay:
+    build:
+      targets:
+        SplitPay: all
+        SplitPayTests: [test]
+    run:
+      config: Debug
+      storeKitConfiguration: SplitPay/Resources/Products.storekit
+    test:
+      config: Debug
+      targets: [SplitPayTests]
+    archive:
+      config: Release
