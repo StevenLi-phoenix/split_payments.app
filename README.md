@@ -1,5 +1,7 @@
 # 拍账
 
+> **Moved.** This project now lives in the api monorepo at [`workers/split-payments`](https://github.com/StevenLi-phoenix/api/tree/main/workers/split-payments); its README there says how it deploys now. This repository is archived; its history stays here.
+
 ![拍账的四个主要界面：账本列表、账本详情、按小票项目分账、Zelle 结清](docs/screenshots.jpg)
 
 拍一张小票就能记账的 iOS App：和同学一起记谁付了多少，最后算出谁该给谁转多少，用 Zelle 一次结清。
